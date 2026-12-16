@@ -14,6 +14,15 @@ Use the method and path together to describe a request.
 
 <RequestEndpoint method="POST">/projects/{projectId}/versions</RequestEndpoint>
 
+## Alerts
+
+> [!IMPORTANT]
+> Use sandbox credentials when testing the [request endpoints](#request-endpoints).
+
+::: tip Versioned documentation
+Use `~next` to preview changes before the next release.
+:::
+
 ## Source code
 
 ```ts

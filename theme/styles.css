@@ -307,6 +307,49 @@ div.VPLocalSearchBox .result.selected {
 .vp-doc a {
     @apply [text-underline-offset:4px];
 }
+
+/* VitePress containers and GitHub alerts share the same Markdown output. */
+.vp-doc .custom-block {
+    --alert-color: var(--color-info);
+    --alert-title: color-mix(in srgb, var(--alert-color), var(--foreground) 65%);
+    @apply rounded-none border-0 border-s-4 border-solid px-5 py-4 text-sm leading-6 wrap-anywhere;
+    color: var(--foreground);
+    border-color: color-mix(in srgb, var(--alert-color), var(--foreground) 15%);
+    background-color: color-mix(in srgb, var(--alert-color) 10%, var(--surface));
+}
+.dark .vp-doc .custom-block {
+    background-color: color-mix(in srgb, var(--alert-color) 18%, var(--surface));
+}
+.vp-doc .custom-block.tip {
+    --alert-color: var(--color-success);
+}
+.vp-doc .custom-block.important {
+    --alert-color: var(--color-important, #8555cf);
+}
+.vp-doc .custom-block.warning {
+    --alert-color: var(--color-warning);
+}
+.vp-doc .custom-block:is(.danger, .caution) {
+    --alert-color: var(--color-danger);
+}
+.vp-doc .custom-block.details {
+    --alert-color: var(--foreground-muted);
+}
+.vp-doc .custom-block > :is(.custom-block-title, summary):first-child {
+    @apply m-0 font-bold leading-5;
+    color: var(--alert-title);
+}
+.vp-doc .custom-block > :is(.custom-block-title, summary) + * {
+    @apply mt-2;
+}
+.vp-doc .custom-block > :last-child {
+    @apply mb-0;
+}
+.vp-doc .custom-block :not(pre) > code {
+    color: var(--alert-title);
+    background-color: color-mix(in srgb, var(--alert-color) 10%, transparent);
+}
+
 /* Body text links only; navigation, controls and linked images retain their own styles. */
 :is(.vp-doc :is(p, li, td, th) > a, .rat-text-link):not(.button):not(:has(img)) {
     color: var(--vp-c-text-1);

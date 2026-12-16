@@ -1,0 +1,70 @@
+{
+    "name": "@rat.md/vitepress-theme",
+    "version": "0.1.0",
+    "description": "Shared VitePress theme for rat.md documentation, built with @rat.md/fur.",
+    "homepage": "https://github.com/RatMD/vitepress-theme#readme",
+    "type": "module",
+    "license": "MIT",
+    "author": "Sam <sam@rat.md> (https://rat.md)",
+    "publishConfig": {
+        "access": "public"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/RatMD/vitepress-theme.git"
+    },
+    "files": [
+        "theme",
+        "styles",
+        "public"
+    ],
+    "exports": {
+        ".": "./theme/index.ts",
+        "./config": {
+            "types": "./theme/config.ts",
+            "default": "./theme/config.mjs"
+        },
+        "./settings": "./theme/useExampleSettings.ts",
+        "./styles/*": "./styles/*",
+        "./public/*": "./public/*"
+    },
+    "scripts": {
+        "dev": "vitepress dev example",
+        "build": "npm run typecheck && node prepare.mjs",
+        "preview": "vitepress preview example",
+        "typecheck": "vue-tsc --noEmit",
+        "prepack": "npm run build",
+        "format": "prettier --check .",
+        "format:fix": "prettier --write .",
+        "lint": "eslint . --max-warnings 0",
+        "lint:fix": "eslint . --fix --max-warnings 0",
+        "test": "npm run build && vitepress build example"
+    },
+    "dependencies": {
+        "@rat.md/fur": "^0.1.1",
+        "@tabler/icons-vue": "^3.55.0",
+        "@tailwindcss/vite": "^4.3.5",
+        "shiki": "^4.6.0",
+        "tailwindcss": "^4.3.5"
+    },
+    "peerDependencies": {
+        "vite": "^8.0.0",
+        "vitepress": "2.0.0-alpha.21",
+        "vue": "^3.5.0"
+    },
+    "devDependencies": {
+        "@types/node": "^24.19.4",
+        "@vue/eslint-config-typescript": "^14.9.0",
+        "eslint": "^10.16.0",
+        "eslint-config-prettier": "^10.1.9",
+        "eslint-plugin-import-x": "^4.18.1",
+        "eslint-plugin-vue": "^10.13.0",
+        "jiti": "^2.7.0",
+        "prettier": "^3.10.1",
+        "typescript": "^6.0.3",
+        "vite": "^8.4.1",
+        "vitepress": "2.0.0-alpha.21",
+        "vue": "^3.5.47",
+        "vue-tsc": "3.3.14"
+    }
+}

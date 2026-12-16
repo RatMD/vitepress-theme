@@ -1,0 +1,6 @@
+@import 'tailwindcss/theme.css' layer(theme);
+@import '@rat.md/fur/tokens.css';
+@import 'tailwindcss/utilities.css';
+@source '../theme';
+
+@custom-variant dark (&:where(.dark, .dark *));

@@ -1,0 +1,508 @@
+@reference '../styles/tailwind.css';
+
+.vp-doc .rat-request-endpoint {
+    margin-block: 1.25rem;
+}
+
+:root {
+    --rat-yellow: var(--color-rat-yellow);
+    --rat-teal: var(--color-rat-teal);
+    --rat-ink: var(--color-rat-ink);
+    --rat-content-width: var(--content-width);
+    --color-primary: var(--color-rat-teal);
+    --color-primary-hover: #83e7d2;
+    --color-secondary: var(--color-rat-yellow);
+    --color-secondary-hover: #fff35d;
+    --primary-on-light: #08775b;
+    --secondary-on-light: #9b8500;
+    --accent-readable: var(--primary-on-light);
+    --rat-content-gutter: var(--content-gutter);
+    --vp-font-family-base: var(--font-sans);
+    --vp-font-family-mono: var(--font-mono);
+    --vp-c-brand-1: var(--primary-on-light);
+    --vp-c-brand-2: #11694f;
+    --vp-c-brand-3: #168f74;
+    --vp-c-brand-soft: #53d7bd24;
+    --vp-c-bg: #ffffff;
+    --vp-c-bg-alt: #f3f6f3;
+    --vp-c-bg-soft: #f0f4f0;
+    --vp-c-bg-elv: #ffffff;
+    --vp-c-text-1: #202628;
+    --vp-c-text-2: #53605b;
+    --vp-c-text-3: #65756e;
+    --vp-c-divider: #d6dfd8;
+    --vp-c-border: #b6c4ba;
+    --vp-c-gutter: #d6dfd8;
+    --vp-nav-height: 128px;
+    --vp-sidebar-width: 260px;
+    --vp-layout-max-width: 1536px;
+    --vp-button-brand-bg: var(--rat-yellow);
+    --vp-button-brand-text: var(--rat-ink);
+    --vp-button-brand-hover-bg: #fff35d;
+    --vp-button-brand-hover-text: var(--rat-ink);
+    --vp-code-block-bg: #edf2ed;
+    --vp-code-bg: #e8eee8;
+}
+
+.dark {
+    --accent-readable: var(--color-primary);
+    --vp-c-brand-1: var(--color-primary);
+    --vp-c-brand-2: #82e5d0;
+    --vp-c-brand-3: #42b59e;
+    --vp-c-brand-soft: #53d7bd1c;
+    --vp-c-bg: #101214;
+    --vp-c-bg-alt: #181b1e;
+    --vp-c-bg-soft: #1b1f22;
+    --vp-c-bg-elv: #202628;
+    --vp-c-text-1: #f2f5f2;
+    --vp-c-text-2: #bac6c0;
+    --vp-c-text-3: #a4b4ac;
+    --vp-c-divider: #3b4848;
+    --vp-c-border: #64746e;
+    --vp-c-gutter: #3b4848;
+    --vp-code-block-bg: #161d1f;
+    --vp-code-bg: #303e3e;
+}
+
+::selection {
+    @apply [color:var(--rat-ink)] [background:var(--rat-yellow)];
+}
+html {
+    @apply [scroll-padding-top:110px];
+}
+body {
+    @apply text-base;
+}
+button,
+select,
+input {
+    @apply [font:inherit];
+}
+button,
+a,
+input,
+select {
+    @apply [-webkit-tap-highlight-color:transparent];
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    @apply [outline:3px_solid_var(--vp-c-brand-1)] [outline-offset:4px];
+}
+
+div.VPLocalSearchBox {
+    --vp-c-bg: #101214;
+    --vp-c-bg-soft: #1b1f22;
+    --vp-c-text-1: #f2f5f2;
+    --vp-c-text-2: #bac6c0;
+    --vp-c-text-3: #a4b4ac;
+    --vp-c-divider: #3b4848;
+    --vp-c-brand-1: #53d7bd;
+    --vp-local-search-bg: #101214;
+    --vp-local-search-result-bg: #101214;
+    --vp-local-search-result-border: #3b4848;
+    --vp-local-search-result-selected-bg: #1a302b;
+    --vp-local-search-result-selected-border: #53d7bd;
+    --vp-local-search-highlight-bg: #53d7bd;
+    --vp-local-search-highlight-text: #101214;
+    @apply [color:var(--vp-c-text-1)] [color-scheme:dark];
+}
+div.VPLocalSearchBox .backdrop {
+    background: rgb(8 14 17 / 62%);
+    backdrop-filter: blur(10px);
+    animation: rat-search-backdrop-in 0.24s ease both;
+}
+
+div.VPLocalSearchBox .shell {
+    padding: 16px;
+    border: 0;
+    border-radius: 18px;
+    margin: min(12vh, 96px) auto;
+    width: min(900px, calc(100vw - 32px));
+    height: min-content;
+    max-height: calc(100dvh - min(12vh, 96px) - 24px);
+    background: linear-gradient(145deg, #1d272b, #12181b 65%);
+    box-shadow:
+        0 32px 100px #0009,
+        0 8px 24px #0004;
+    animation: rat-search-panel-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+div.VPLocalSearchBox .search-bar {
+    order: 0;
+    min-height: 52px;
+    border: 0;
+    border-radius: 12px;
+    background: #0c1215;
+    box-shadow: inset 0 0 0 1px #ffffff0a;
+    transition:
+        background-color 0.18s,
+        box-shadow 0.18s;
+}
+
+div.VPLocalSearchBox .search-bar:focus-within {
+    background: #10201f;
+    box-shadow:
+        inset 0 0 0 1px color-mix(in srgb, var(--vp-c-brand-1) 60%, transparent),
+        0 0 20px #53d7bd08;
+}
+
+div.VPLocalSearchBox.is-closing {
+    pointer-events: none;
+}
+div.VPLocalSearchBox.is-closing .backdrop {
+    animation: rat-search-backdrop-out 0.2s ease both;
+}
+div.VPLocalSearchBox.is-closing .shell {
+    animation: rat-search-panel-out 0.2s ease both;
+}
+
+@keyframes rat-search-backdrop-in {
+    from {
+        opacity: 0;
+        backdrop-filter: blur(0);
+    }
+    to {
+        opacity: 1;
+        backdrop-filter: blur(10px);
+    }
+}
+@keyframes rat-search-backdrop-out {
+    from {
+        opacity: 1;
+        backdrop-filter: blur(10px);
+    }
+    to {
+        opacity: 0;
+        backdrop-filter: blur(0);
+    }
+}
+@keyframes rat-search-panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(-12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+@keyframes rat-search-panel-out {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.985);
+    }
+}
+@media (max-width: 767px) {
+    div.VPLocalSearchBox .shell {
+        margin: 16px auto;
+        width: calc(100vw - 24px);
+        max-height: calc(100dvh - 32px);
+        padding: 12px;
+        border-radius: 16px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    div.VPLocalSearchBox .shell,
+    div.VPLocalSearchBox .backdrop,
+    div.VPLocalSearchBox.is-closing .shell,
+    div.VPLocalSearchBox.is-closing .backdrop {
+        animation: none;
+    }
+}
+
+div.VPLocalSearchBox .search-input {
+    @apply min-w-0;
+}
+div.VPLocalSearchBox .search-input:focus,
+div.VPLocalSearchBox .search-input:focus-visible {
+    @apply [outline:none] [box-shadow:none];
+}
+div.VPLocalSearchBox .search-actions button:focus-visible {
+    @apply [outline:2px_solid_var(--rat-teal)] [outline-offset:0];
+}
+.rat-search-empty {
+    padding: 36px 16px;
+}
+.rat-search-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 16px;
+    border-radius: 14px;
+    color: var(--vp-c-brand-1);
+    background: #53d7bd0f;
+}
+.rat-search-empty strong {
+    @apply text-[18px] font-bold;
+}
+.VPNav.rat-header .VPNavBarSearch {
+    padding-inline-start: 0;
+}
+.rat-search-empty p {
+    @apply [margin:8px_auto_0] max-w-[360px] [color:var(--vp-c-text-2)] text-sm leading-[1.6];
+}
+div.VPLocalSearchBox .shell:not(:has(.search-input:placeholder-shown)) .rat-search-empty,
+div.VPLocalSearchBox .results:empty {
+    @apply hidden;
+}
+div.VPLocalSearchBox .results {
+    @apply [order:2];
+}
+div.VPLocalSearchBox .search-keyboard-shortcuts {
+    @apply [order:3];
+    padding: 12px 4px 0;
+    border-top: 1px solid #ffffff0a;
+    color: #a4b4ac;
+    font-size: 11px;
+}
+div.VPLocalSearchBox .search-keyboard-shortcuts kbd {
+    border: 0;
+    border-radius: 5px;
+    background: #ffffff0a;
+    box-shadow: inset 0 -1px #ffffff14;
+    font-size: 11px;
+}
+div.VPLocalSearchBox .result {
+    border: 0;
+    border-radius: 10px;
+    background: #ffffff04;
+    transition:
+        background-color 0.15s,
+        box-shadow 0.15s;
+}
+div.VPLocalSearchBox .result.selected {
+    background: #1a302c;
+    box-shadow: inset 0 0 0 1px #53d7bd38;
+}
+
+@media (max-width: 959px) {
+    .Layout.rat-docs-layout > .rat-sidebar-boundary > .VPSidebar {
+        @apply [padding-top:32px]!;
+    }
+}
+
+.VPSidebar {
+    --vp-sidebar-bg-color: var(--vp-c-bg);
+    @apply [background-color:var(--vp-c-bg)] [padding-top:calc(var(--vp-nav-height)_+_32px)]!;
+}
+.VPSidebarItem .text {
+    @apply text-sm;
+}
+.VPSidebarItem.is-active > .item {
+    @apply [border-left:2px_solid_var(--vp-c-brand-1)] [padding-left:10px];
+}
+.vp-doc h1 {
+    @apply text-[clamp(32px,_4vw,_46px)] font-[850] tracking-[-0.045em];
+}
+.vp-doc h2 {
+    @apply text-[25px] tracking-[-0.03em];
+}
+.vp-doc a {
+    @apply [text-underline-offset:4px];
+}
+/* Body text links only; navigation, controls and linked images retain their own styles. */
+:is(.vp-doc :is(p, li, td, th) > a, .rat-text-link):not(.button):not(:has(img)) {
+    color: var(--vp-c-text-1);
+    padding-bottom: 3px;
+    text-decoration: none;
+    background-image: linear-gradient(
+        90deg,
+        var(--vp-c-brand-1) 0 47%,
+        transparent 47% 53%,
+        var(--vp-c-brand-1) 53% 100%
+    );
+    background-size: 240% 1px;
+    background-repeat: no-repeat;
+    background-position: 100% calc(100% - 0.04em);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: color 0.25s ease;
+}
+:is(.vp-doc :is(p, li, td, th) > a, .rat-text-link):not(.button):not(:has(img)):is(
+        :hover,
+        :focus-visible
+    ) {
+    color: var(--vp-c-brand-1);
+    animation: rat-link-sweep 0.65s cubic-bezier(0.22, 0.7, 0.25, 1) both;
+}
+@keyframes rat-link-sweep {
+    from {
+        background-position: 100% calc(100% - 0.04em);
+    }
+    to {
+        background-position: 0 calc(100% - 0.04em);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.vp-doc :is(p, li, td, th) > a, .rat-text-link):not(.button):not(:has(img)):is(
+            :hover,
+            :focus-visible
+        ) {
+        animation: none;
+        transition: none;
+    }
+}
+/* Fur 0.1.1 moves the thumb with translate but only animates transform. */
+@media (prefers-reduced-motion: no-preference) {
+    .VPNav .rat-color-toggle-thumb {
+        transition-property: translate, background-color, color;
+    }
+}
+.vp-doc a.button {
+    @apply font-[750] no-underline;
+    /* Override VitePress's text-link transition with Fur's button timing. */
+    @apply transition-[background-color,color,border-color,translate] duration-160 motion-reduce:transition-none;
+}
+.vp-doc a.button[data-variant='primary'] {
+    @apply text-on-primary;
+}
+.vp-doc a.button[data-variant='secondary'] {
+    @apply text-on-secondary;
+}
+.vp-doc a.button[data-variant='outline'],
+.vp-doc a.button[data-variant='dark'] {
+    @apply text-white;
+}
+.vp-doc a.button[data-variant='light-outline'] {
+    @apply text-rat-ink;
+}
+.vp-doc a.button[data-variant='ghost'] {
+    @apply text-inherit;
+}
+.vp-doc a.button[data-variant='ghost']:is(:hover, :focus-visible) {
+    @apply [color:var(--button-hover-color,currentColor)];
+}
+.vp-doc div[class*='language-'] {
+    @apply rounded-none [border:1px_solid_var(--vp-c-divider)];
+}
+.VPFooter {
+    @apply relative [border-top:0]! [margin-top:56px];
+}
+
+.VPDoc:not(.has-sidebar) .content {
+    @apply max-w-[940px]!;
+}
+.VPDoc.has-aside .content-container {
+    @apply max-w-[860px];
+}
+.VPDoc.has-aside .content {
+    @apply max-w-full;
+}
+.VPDoc .container {
+    @apply max-w-[1280px];
+}
+.VPDocAsideOutline .outline-marker {
+    @apply [background:var(--vp-c-brand-1)];
+}
+
+.Layout.rat-page-layout {
+    @apply grid [grid-template-columns:minmax(0,_1fr)] [grid-template-rows:auto_auto_auto_1fr_auto];
+}
+.Layout.rat-page-layout > .VPNav {
+    @apply [grid-column:1_/_-1] [grid-row:1];
+}
+.Layout > .rat-page-header {
+    @apply [grid-column:1_/_-1] [grid-row:2];
+}
+.Layout.rat-page-layout > .VPLocalNav {
+    @apply [grid-column:1_/_-1] [grid-row:3] [padding-inline:var(--rat-content-gutter)];
+}
+.Layout.rat-page-layout > .VPContent {
+    @apply [grid-column:1_/_-1] [grid-row:4] [padding-inline:0] m-0 min-w-0;
+}
+.Layout.rat-page-layout > .VPFooter {
+    @apply [grid-column:1_/_-1] [grid-row:5];
+}
+.Layout.rat-docs-layout .VPDoc {
+    @apply [padding-top:32px];
+}
+header.VPNav,
+div.VPLocalNav,
+div.VPLocalNav.fixed {
+    @apply relative! top-[0]!;
+}
+div.VPLocalNav.empty {
+    @apply hidden;
+}
+div.VPLocalNav::before {
+    @apply top-[0]!;
+}
+.Layout:not(.rat-docs-layout) > .VPLocalNav {
+    @apply hidden;
+}
+.rat-docs-layout > .VPLocalNav .menu,
+.rat-docs-layout > .VPLocalNav .VPLocalNavOutlineDropdown > button {
+    @apply [padding-inline:0];
+}
+div.VPContent {
+    @apply [padding-top:0]!;
+}
+@media (min-width: 960px) {
+    .Layout.rat-docs-layout:has(> .VPContent.has-sidebar) {
+        @apply [grid-template-columns:minmax(var(--rat-content-gutter),_1fr)_240px_minmax(0,_1080px)_minmax(_var(--rat-content-gutter),_1fr_)];
+    }
+    .Layout.rat-docs-layout > .VPContent.has-sidebar {
+        @apply [grid-column:3];
+    }
+    .Layout.rat-docs-layout > .rat-sidebar-boundary {
+        @apply block min-h-0 min-w-0 [grid-column:2] [grid-row:4];
+    }
+    .Layout.rat-docs-layout > .rat-sidebar-boundary > .VPSidebar {
+        @apply sticky top-[24px] bottom-[auto] w-full max-w-none h-[calc(100dvh_-_48px)] [padding:32px_28px_32px_0]! [inset-inline-start:auto];
+    }
+    .Layout.rat-docs-layout > .rat-sidebar-boundary .curtain {
+        @apply hidden;
+    }
+}
+.Layout .VPDoc .aside-container {
+    @apply sticky top-[24px] h-auto max-h-[calc(100dvh_-_48px)] overflow-visible overscroll-auto [padding-top:0];
+}
+.Layout .VPDoc .aside-content {
+    @apply min-h-0 pb-0;
+}
+.Layout .VPDoc .aside-curtain {
+    @apply hidden;
+}
+.rat-button {
+    @apply inline-flex items-center justify-center gap-[10px] [padding:13px_20px] [border:1px_solid_var(--vp-c-border)] bg-transparent [color:var(--vp-c-text-1)] text-sm font-[750] cursor-pointer [text-decoration:none]!;
+}
+.rat-button:hover {
+    @apply [border-color:var(--vp-c-brand-1)];
+}
+.rat-eyebrow > span {
+    @apply [color:var(--vp-c-brand-1)] [margin-right:10px] text-[20px];
+}
+
+@media (max-width: 1050px) {
+    :root {
+        --vp-nav-height: 110px;
+    }
+}
+@media (max-width: 767px) {
+    :root {
+        --vp-nav-height: 148px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        @apply [scroll-behavior:auto]! [transition-duration:0.01ms]! [animation-duration:0.01ms]!;
+    }
+}
+
+.rat-source-code .shiki .line span {
+    color: var(--shiki-light) !important;
+}
+.dark .rat-source-code:not([data-browser-scheme='light'] *) .shiki .line span,
+[data-browser-scheme='dark'] .rat-source-code .shiki .line span {
+    color: var(--shiki-dark) !important;
+}

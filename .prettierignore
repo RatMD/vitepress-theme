@@ -2,7 +2,7 @@ node_modules/
 dist/
 build/
 example/.vitepress/cache/
-theme/config.mjs
+storybook-static/
 coverage/
 test-results/
 playwright-report/
@@ -17,3 +17,4 @@ package-lock.json
 .vscode/
 .idea/
 .fleet/
+*.md

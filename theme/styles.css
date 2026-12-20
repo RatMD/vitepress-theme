@@ -36,10 +36,10 @@
     --vp-nav-height: 128px;
     --vp-sidebar-width: 260px;
     --vp-layout-max-width: 1536px;
-    --vp-button-brand-bg: var(--rat-yellow);
-    --vp-button-brand-text: var(--rat-ink);
-    --vp-button-brand-hover-bg: #fff35d;
-    --vp-button-brand-hover-text: var(--rat-ink);
+    --vp-button-brand-bg: var(--color-primary);
+    --vp-button-brand-text: var(--color-on-primary);
+    --vp-button-brand-hover-bg: var(--color-primary-hover);
+    --vp-button-brand-hover-text: var(--color-on-primary);
     --vp-code-block-bg: #edf2ed;
     --vp-code-bg: #e8eee8;
 }
@@ -320,6 +320,9 @@ div.VPLocalSearchBox .result.selected {
 .dark .vp-doc .custom-block {
     background-color: color-mix(in srgb, var(--alert-color) 18%, var(--surface));
 }
+.vp-doc .custom-block.note {
+    --alert-color: var(--foreground-muted);
+}
 .vp-doc .custom-block.tip {
     --alert-color: var(--color-success);
 }
@@ -332,8 +335,35 @@ div.VPLocalSearchBox .result.selected {
 .vp-doc .custom-block:is(.danger, .caution) {
     --alert-color: var(--color-danger);
 }
-.vp-doc .custom-block.details {
-    --alert-color: var(--foreground-muted);
+.Layout {
+    --rat-accordion-bg: var(--surface-muted);
+    --rat-accordion-inset: 1rem;
+}
+.vp-doc a.logo-link {
+    color: inherit;
+    text-decoration: none;
+    background-image: none;
+}
+.vp-doc details.rat-accordion.custom-block {
+    margin: 0;
+    padding: 0 var(--rat-accordion-inset);
+    border: 0;
+    border-radius: 0;
+    background: var(--rat-accordion-bg);
+    font: inherit;
+}
+.vp-doc details.rat-accordion.custom-block + details.rat-accordion.custom-block {
+    border-top: 1px solid var(--border);
+}
+.vp-doc details.rat-accordion.custom-block[open] {
+    padding-bottom: 1rem;
+}
+.vp-doc details.rat-accordion > summary:first-child,
+.vp-doc details.rat-accordion.custom-block > summary:first-child {
+    margin: 0;
+    color: inherit;
+    font-weight: 600;
+    line-height: inherit;
 }
 .vp-doc .custom-block > :is(.custom-block-title, summary):first-child {
     @apply m-0 font-bold leading-5;
@@ -350,8 +380,88 @@ div.VPLocalSearchBox .result.selected {
     background-color: color-mix(in srgb, var(--alert-color) 10%, transparent);
 }
 
+/* Match Fur's soft badges while retaining VitePress's semantic types. */
+.Layout span.VPBadge {
+    @apply inline-flex items-center align-middle rounded-none border-0 font-sans font-bold;
+    padding: 0.35em 0.65em;
+    line-height: 1.35;
+    transform: none;
+    color: color-mix(in srgb, var(--badge-fill, var(--color-info)), var(--foreground) 60%);
+    background-color: color-mix(in srgb, var(--badge-fill, var(--color-info)) 14%, var(--surface));
+}
+.VPBadge.tip {
+    --badge-fill: var(--color-success);
+}
+.VPBadge.important {
+    --badge-fill: var(--color-important, #8555cf);
+}
+.VPBadge.warning {
+    --badge-fill: var(--color-warning);
+}
+.VPBadge:is(.caution, .danger) {
+    --badge-fill: var(--color-danger);
+}
+
+/* Keep VitePress cards and sponsor grids consistent with Fur panels. */
+.Layout :is(.VPFeature, .VPFeature .icon, .VPTeamMembersItem, .vp-sponsor) {
+    border-radius: 0;
+}
+.Layout :is(.VPFeature, .VPTeamMembersItem) {
+    border: 1px solid var(--border);
+}
+.Layout a.VPFeature:is(:hover, :focus-visible) {
+    border-color: var(--accent-readable);
+}
+/* Prevent Markdown heading and list spacing from breaking the native sponsor panels. */
+.vp-doc .vp-sponsor .vp-sponsor-tier {
+    margin: 0 0 0.25rem;
+}
+.vp-doc .vp-sponsor .vp-sponsor-grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.vp-doc .vp-sponsor .vp-sponsor-grid-item {
+    margin: 0;
+}
+
+/* Native hero, sponsor and Markdown buttons use Fur's medium and large sizes. */
+.Layout .VPButton.no-icon:is(.medium, .big) {
+    @apply box-border h-auto min-h-11 rounded-none px-5 py-[11px] font-sans text-sm font-[750] leading-[1.4] no-underline;
+    @apply transition-[background-color,color,border-color,translate] duration-160 motion-reduce:transition-none;
+    @apply motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5;
+    color: var(--button-ink, var(--color-on-primary));
+    background-color: var(--button-fill, var(--color-primary));
+    border-color: var(--button-border, transparent);
+}
+.Layout .VPButton.no-icon.big {
+    @apply min-h-13 px-6 py-[15px] text-base leading-[1.4];
+}
+.VPButton.alt {
+    --button-fill: var(--color-secondary);
+    --button-ink: var(--color-on-secondary);
+    --button-hover: var(--color-secondary-hover);
+}
+.VPButton.sponsor {
+    --button-fill: transparent;
+    --button-ink: var(--foreground);
+    --button-border: color-mix(in srgb, currentColor 45%, transparent);
+    --button-hover: color-mix(in srgb, currentColor 10%, transparent);
+}
+.Layout .VPButton.no-icon:is(:hover, :focus-visible, :active) {
+    background-color: var(--button-hover, var(--color-primary-hover));
+}
+
 /* Body text links only; navigation, controls and linked images retain their own styles. */
-:is(.vp-doc :is(p, li, td, th) > a, .rat-text-link):not(.button):not(:has(img)) {
+:is(.vp-doc :is(p, li, td, th) > a, .vp-doc a.VPLink):not(
+        .rat-text-link,
+        .button,
+        .VPButton,
+        .VPFeature,
+        .VPSocialLink,
+        .logo-link,
+        .vp-sponsor-grid-link
+    ):not(:has(img)) {
     color: var(--vp-c-text-1);
     padding-bottom: 3px;
     text-decoration: none;
@@ -367,35 +477,17 @@ div.VPLocalSearchBox .result.selected {
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
     transition: color 0.25s ease;
-}
-:is(.vp-doc :is(p, li, td, th) > a, .rat-text-link):not(.button):not(:has(img)):is(
-        :hover,
-        :focus-visible
-    ) {
-    color: var(--vp-c-brand-1);
-    animation: rat-link-sweep 0.65s cubic-bezier(0.22, 0.7, 0.25, 1) both;
-}
-@keyframes rat-link-sweep {
-    from {
-        background-position: 100% calc(100% - 0.04em);
+
+    &:is(:hover, :focus-visible) {
+        color: color-mix(in srgb, var(--vp-c-brand-1), var(--foreground) 35%);
+        animation: rat-link-sweep 0.65s cubic-bezier(0.22, 0.7, 0.25, 1) both;
     }
-    to {
-        background-position: 0 calc(100% - 0.04em);
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    :is(.vp-doc :is(p, li, td, th) > a, .rat-text-link):not(.button):not(:has(img)):is(
-            :hover,
-            :focus-visible
-        ) {
-        animation: none;
-        transition: none;
-    }
-}
-/* Fur 0.1.1 moves the thumb with translate but only animates transform. */
-@media (prefers-reduced-motion: no-preference) {
-    .VPNav .rat-color-toggle-thumb {
-        transition-property: translate, background-color, color;
+
+    @media (prefers-reduced-motion: reduce) {
+        &:is(:hover, :focus-visible) {
+            animation: none;
+            transition: none;
+        }
     }
 }
 .vp-doc a.button {
@@ -422,9 +514,6 @@ div.VPLocalSearchBox .result.selected {
 .vp-doc a.button[data-variant='ghost']:is(:hover, :focus-visible) {
     @apply [color:var(--button-hover-color,currentColor)];
 }
-.vp-doc div[class*='language-'] {
-    @apply rounded-none [border:1px_solid_var(--vp-c-divider)];
-}
 .VPFooter {
     @apply relative [border-top:0]! [margin-top:56px];
 }
@@ -441,9 +530,6 @@ div.VPLocalSearchBox .result.selected {
 .VPDoc .container {
     @apply max-w-[1280px];
 }
-.VPDocAsideOutline .outline-marker {
-    @apply [background:var(--vp-c-brand-1)];
-}
 
 .Layout.rat-page-layout {
     @apply grid [grid-template-columns:minmax(0,_1fr)] [grid-template-rows:auto_auto_auto_1fr_auto];
@@ -459,6 +545,9 @@ div.VPLocalSearchBox .result.selected {
 }
 .Layout.rat-page-layout > .VPContent {
     @apply [grid-column:1_/_-1] [grid-row:4] [padding-inline:0] m-0 min-w-0;
+}
+.Layout.rat-page-layout .VPPage .VPTeamPage {
+    margin-block: clamp(3rem, 5vw, 5rem);
 }
 .Layout.rat-page-layout > .VPFooter {
     @apply [grid-column:1_/_-1] [grid-row:5];
@@ -498,10 +587,7 @@ div.VPContent {
         @apply block min-h-0 min-w-0 [grid-column:2] [grid-row:4];
     }
     .Layout.rat-docs-layout > .rat-sidebar-boundary > .VPSidebar {
-        @apply sticky top-[24px] bottom-[auto] w-full max-w-none h-[calc(100dvh_-_48px)] [padding:32px_28px_32px_0]! [inset-inline-start:auto];
-    }
-    .Layout.rat-docs-layout > .rat-sidebar-boundary .curtain {
-        @apply hidden;
+        @apply sticky top-[8px] bottom-[auto] w-full max-w-none h-[calc(100dvh_-_16px)] [padding:8px_28px_8px_0]! [inset-inline-start:auto];
     }
 }
 .Layout .VPDoc .aside-container {
@@ -513,16 +599,6 @@ div.VPContent {
 .Layout .VPDoc .aside-curtain {
     @apply hidden;
 }
-.rat-button {
-    @apply inline-flex items-center justify-center gap-[10px] [padding:13px_20px] [border:1px_solid_var(--vp-c-border)] bg-transparent [color:var(--vp-c-text-1)] text-sm font-[750] cursor-pointer [text-decoration:none]!;
-}
-.rat-button:hover {
-    @apply [border-color:var(--vp-c-brand-1)];
-}
-.rat-eyebrow > span {
-    @apply [color:var(--vp-c-brand-1)] [margin-right:10px] text-[20px];
-}
-
 @media (max-width: 1050px) {
     :root {
         --vp-nav-height: 110px;
@@ -530,7 +606,7 @@ div.VPContent {
 }
 @media (max-width: 767px) {
     :root {
-        --vp-nav-height: 148px;
+        --vp-nav-height: 168px;
     }
 }
 
@@ -542,10 +618,118 @@ div.VPContent {
     }
 }
 
-.rat-source-code .shiki .line span {
-    color: var(--shiki-light) !important;
+.VPDocFooter .pager .pager-link {
+    position: relative;
+    border-radius: 0;
+    overflow-wrap: anywhere;
 }
-.dark .rat-source-code:not([data-browser-scheme='light'] *) .shiki .line span,
-[data-browser-scheme='dark'] .rat-source-code .shiki .line span {
-    color: var(--shiki-dark) !important;
+.VPDocFooter .pager .prev {
+    padding-left: 46px;
+}
+.VPDocFooter .pager .next {
+    padding-right: 46px;
+}
+.VPDocFooter .pager-link::before {
+    content: '';
+    position: absolute;
+    top: calc(50% - 10px);
+    width: 20px;
+    height: 20px;
+    background: var(--vp-c-brand-1);
+    clip-path: polygon(0 45%, 78% 45%, 49% 16%, 56% 9%, 97% 50%, 56% 91%, 49% 84%, 78% 55%, 0 55%);
+    transition: translate 180ms ease;
+}
+.VPDocFooter .prev::before {
+    left: 16px;
+    rotate: 180deg;
+}
+.VPDocFooter .next::before {
+    right: 16px;
+}
+.VPDocFooter .prev:is(:hover, :focus-visible)::before {
+    translate: -5px;
+}
+.VPDocFooter .next:is(:hover, :focus-visible)::before {
+    translate: 5px;
+}
+
+.vp-doc div[class*='language-'] {
+    --vp-code-line-height: 1.85;
+    --vp-code-font-size: 12px;
+    --vp-code-block-divider-color: var(--border);
+    --vp-code-line-number-color: var(--foreground-muted);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    margin-inline: 0;
+    background: var(--surface-muted);
+    padding-top: 42px;
+}
+.vp-doc div[class*='language-'].line-numbers-mode {
+    padding-inline-start: 48px;
+}
+.vp-doc div[class*='language-'] .line-numbers-wrapper {
+    top: 42px;
+    width: 48px;
+    padding: 0 12px 0 0;
+    text-align: right;
+    font-family: var(--font-mono);
+}
+.vp-doc div[class*='language-'] pre {
+    padding: 0;
+}
+.vp-doc div[class*='language-'] code {
+    padding-inline: 20px 24px;
+    font-family: var(--font-mono);
+}
+.vp-doc div[class*='language-'] > button.copy {
+    top: 3px;
+    right: 6px;
+    width: 36px;
+    height: 36px;
+    background-size: 17px;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    opacity: 1;
+}
+.vp-doc div[class*='language-'] > button.copy.copied[data-copied]::before {
+    content: none;
+}
+.vp-doc div[class*='language-'] > button.copy[data-copied] + span.lang {
+    inset: 0 0 auto;
+    height: 42px;
+    padding-right: 50px;
+    border-bottom: 1px solid var(--border);
+    font: 11px/42px var(--font-mono);
+    color: var(--foreground-muted);
+    text-align: right;
+    opacity: 1;
+}
+.vp-doc .vp-code-group {
+    position: relative;
+}
+.vp-doc .vp-code-group .tabs {
+    position: absolute;
+    inset: 1px 96px auto 1px;
+    z-index: 3;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+    background: var(--surface-muted);
+    border-radius: 0;
+    scrollbar-width: none;
+}
+.vp-doc .vp-code-group input:focus-visible + label {
+    outline: 2px solid var(--vp-c-brand-1);
+    outline-offset: -3px;
+}
+.vp-doc .vp-code-group .tabs label {
+    font-size: 12px;
+    font-weight: 600;
+}
+.vp-doc .vp-code-group input:checked + label::after {
+    inset-inline: 0;
+    height: 3px;
+    border-radius: 0;
+    background: var(--vp-c-brand-1);
 }

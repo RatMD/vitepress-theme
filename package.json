@@ -1,8 +1,8 @@
 {
     "name": "@rat.md/vitepress-theme",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "description": "Shared VitePress theme for rat.md documentation, built with @rat.md/fur.",
-    "homepage": "https://github.com/RatMD/vitepress-theme#readme",
+    "homepage": "https://docs.rat.md/vitepress-theme/",
     "type": "module",
     "license": "MIT",
     "author": "Sam <sam@rat.md> (https://rat.md)",
@@ -29,19 +29,20 @@
         "./public/*": "./public/*"
     },
     "scripts": {
-        "dev": "vitepress dev example",
-        "build": "npm run typecheck && node prepare.mjs",
-        "preview": "vitepress preview example",
+        "dev": "vitepress dev",
+        "build": "npm run build:theme && vitepress build",
+        "build:theme": "npm run typecheck && node prepare.mjs",
+        "preview": "vitepress preview",
         "typecheck": "vue-tsc --noEmit",
-        "prepack": "npm run build",
+        "prepack": "npm run build:theme",
         "format": "prettier --check .",
         "format:fix": "prettier --write .",
         "lint": "eslint . --max-warnings 0",
         "lint:fix": "eslint . --fix --max-warnings 0",
-        "test": "npm run build && vitepress build example"
+        "test": "npm run build"
     },
     "dependencies": {
-        "@rat.md/fur": "^0.1.1",
+        "@rat.md/fur": "^0.2.0",
         "@tabler/icons-vue": "^3.55.0",
         "@tailwindcss/vite": "^4.3.5",
         "shiki": "^4.6.0",

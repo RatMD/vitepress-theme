@@ -1,7 +1,8 @@
 node_modules/
 dist/
 build/
-example/.vitepress/cache/
+**/.vitepress/cache/
+theme/config.mjs
 storybook-static/
 coverage/
 test-results/

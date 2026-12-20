@@ -1,0 +1,47 @@
+.vp-doc h2:has(.doc-ref) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.vp-doc h2 > .doc-ref:first-of-type {
+    margin-inline-start: 4px;
+}
+.fur-demo {
+    overflow-wrap: anywhere;
+}
+.fur-demo output {
+    display: block;
+    margin-top: 12px;
+    color: var(--foreground-muted);
+    font-size: 0.875rem;
+}
+.fur-demo :is(.rat-feature-list, .rat-feature-list > li) {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.fur-demo .rat-site-footer {
+    margin: 0;
+}
+
+.vp-doc:has(.fur-demo) table {
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+}
+.vp-doc:has(.fur-demo) :is(td, th) {
+    overflow-wrap: anywhere;
+    padding: 10px clamp(6px, 1vw, 14px);
+}
+.vp-doc:has(.fur-demo) th:nth-child(2) {
+    width: 40%;
+}
+.vp-doc:has(.fur-demo) :is(h3, code) {
+    overflow-wrap: anywhere;
+}
+.vp-doc:has(.fur-demo) td code {
+    padding: 0;
+    background: transparent;
+    white-space: normal;
+}

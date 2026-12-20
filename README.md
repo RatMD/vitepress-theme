@@ -2,10 +2,10 @@
 ================================================
 
 We use `@rat.md/vitepress-theme` for the project documentation on [docs.rat.md](https://docs.rat.md).
-It combines the [@rt.md/fur](https://fur.rat.md) component library with VitePress navigation, local
+It combines the [@rat.md/fur](https://fur.rat.md) component library with VitePress navigation, local
 search, project and version selectors, and shared preferences for interactive examples.
 
-[Source](https://github.com/RatMD/vitepress-theme) · [MIT](LICENSE.md)
+[Documentation](https://docs.rat.md/vitepress-theme/) · [GitHub Pages](https://ratmd.github.io/vitepress-theme/) · [Source](https://github.com/RatMD/vitepress-theme) · [MIT](LICENSE.md)
 
 ## Requirements
 
@@ -71,11 +71,16 @@ the deployment path, such as `/select/` or `/select/~v1/`.
 | `navigation`, `sidebar` | Define header links, dropdowns and sidebar groups.                |
 | `selector`, `projects`  | Configure the project picker or set `selector: false` to hide it. |
 | `socials`, `footer`     | Supply social links, branding, navigation and credits.            |
+| `projectIcons`          | Map project IDs to icons in the picker.                           |
+| `pageSections`          | Set page header labels by file, directory or wildcard.            |
 | `exampleThemes`         | List themes available to interactive examples.                    |
 | `vitePlugins`           | Add project-specific Vite plugins.                                |
 
 For sites hosted under a project path, the header reads `/projects.json` and the project's
 `versions.json`. Standalone sites can supply their own `projects` list.
+
+See the [configuration guide](example/vitepress/configuration.md) for icon names, page matching
+rules and shared example settings.
 
 ## Development
 
@@ -86,13 +91,14 @@ npm run dev
 
 Open [127.0.0.1:5173](http://127.0.0.1:5173) to inspect the example site.
 
-| Command             | Purpose                                                        |
-| ------------------- | -------------------------------------------------------------- |
-| `npm run dev`       | Start the example site with live updates.                      |
-| `npm run typecheck` | Check the theme and example configuration with TypeScript.     |
-| `npm run build`     | Check types and generate the configuration module for Node.js. |
-| `npm test`          | Build the theme and render the example site with VitePress.    |
-| `npm run preview`   | Serve the built example site.                                  |
+| Command               | Purpose                                                             |
+| --------------------- | ------------------------------------------------------------------- |
+| `npm run dev`         | Start the example site with live updates.                           |
+| `npm run typecheck`   | Check the theme and example configuration with TypeScript.          |
+| `npm run build:theme` | Check types and generate the theme configuration for Node.js.       |
+| `npm run build`       | Build the theme and render the documentation to `.vitepress/dist/`. |
+| `npm test`            | Build the theme and render the example site with VitePress.         |
+| `npm run preview`     | Serve the built example site.                                       |
 
 ## Thanks to
 

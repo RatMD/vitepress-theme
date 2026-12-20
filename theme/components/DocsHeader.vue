@@ -37,7 +37,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { RatThemeConfig } from '../config';
+import type { ProjectIcon, RatThemeConfig } from '../config';
 import type { HeaderItem, HeaderLink, HeaderSelector } from '@rat.md/fur/header';
 import {
     SiteHeader,
@@ -53,7 +53,9 @@ import {
     ColorToggle,
 } from '@rat.md/fur';
 import {
+    IconBook,
     IconBrandGithubFilled,
+    IconComponents,
     IconCalendarEvent,
     IconCode,
     IconForms,
@@ -74,24 +76,29 @@ onMounted(async () => {
     if (root === '/') {
         return;
     }
-    void fetch('/projects.json')
-        .then((r) => r.json())
-        .then((data) => {
-            catalog.value = data.projects.map(
-                (p: {
-                    slug: string;
-                    title: string;
-                    description: string;
-                    documentation: { path?: string; url: string };
-                }) => ({
-                    id: p.documentation.path ?? p.slug,
-                    label: p.title,
-                    description: p.description,
-                    href: p.documentation.url,
-                }),
-            );
-        })
-        .catch(() => {});
+    if (theme.value.rat.projectCatalog !== false) {
+        void fetch('/projects.json')
+            .then((r) => r.json())
+            .then((data) => {
+                catalog.value = data.projects.map(
+                    (p: {
+                        slug: string;
+                        title: string;
+                        description: string;
+                        documentation: { path?: string; url: string };
+                    }) => ({
+                        id: p.documentation.path ?? p.slug,
+                        label: p.title,
+                        description: p.description,
+                        href: p.documentation.url,
+                    }),
+                );
+            })
+            .catch(() => {});
+    }
+    if (theme.value.rat.versionIndex === false) {
+        return;
+    }
     try {
         const data = await (await fetch(root + 'versions.json')).json();
         versions.value = [
@@ -106,6 +113,11 @@ onMounted(async () => {
         /* Standalone builds have no version index. */
     }
 });
+/**
+ * Open the matching page in another documentation version if it exists.
+ * @param event Version selector change.
+ * @returns A promise that resolves after requesting navigation.
+ */
 async function switchVersion(event: Event) {
     const target = (event.target as HTMLSelectElement).value;
     if (!target.startsWith(root)) {
@@ -118,12 +130,19 @@ async function switchVersion(event: Event) {
     location.assign(exists ? url + location.search + location.hash : target);
 }
 const icons = {
-    select: IconForms,
-    datetime: IconCalendarEvent,
-    writer: IconWriting,
-};
+    book: IconBook,
+    calendar: IconCalendarEvent,
+    code: IconCode,
+    components: IconComponents,
+    forms: IconForms,
+    writing: IconWriting,
+} satisfies Record<ProjectIcon, typeof IconCode>;
 
-/** Compare page destinations independently of HTML extensions, fragments and trailing slashes. */
+/**
+ * Normalise a page URL for comparison with the current route.
+ * @param path URL or route to compare.
+ * @returns The path without the extension, fragment or query.
+ */
 function normalisePath(path: string): string {
     return (
         path
@@ -133,7 +152,11 @@ function normalisePath(path: string): string {
     );
 }
 
-/** Resolve local destinations against the configured VitePress base path. */
+/**
+ * Resolve a navigation link against the site base.
+ * @param link Header link configuration.
+ * @returns The link with its resolved destination.
+ */
 function resolveLink(link: HeaderLink): HeaderLink {
     return {
         ...link,
@@ -143,17 +166,16 @@ function resolveLink(link: HeaderLink): HeaderLink {
     };
 }
 
-const navigation = computed<HeaderItem[]>(() =>
-    theme.value.rat.navigation.map((item) => ({
+const navigation = computed<HeaderItem[]>(() => {
+    const path = route.path.startsWith(base) ? '/' + route.path.slice(base.length) : route.path;
+    return theme.value.rat.navigation.map((item) => ({
         ...item,
         ...(item.href ? { href: withBase(item.href) } : {}),
-        active: item.activeMatch
-            ? new RegExp(item.activeMatch).test(route.path)
-            : item.href === route.path,
+        active: item.activeMatch ? new RegExp(item.activeMatch).test(path) : item.href === path,
         ...(item.items ? { items: item.items.map(resolveLink) } : {}),
         ...(item.columns ? { columns: item.columns.map((column) => column.map(resolveLink)) } : {}),
-    })),
-);
+    }));
+});
 const selector = computed<HeaderSelector | undefined>(() => {
     const settings = theme.value.rat.selector;
     if (!settings) {
@@ -162,7 +184,9 @@ const selector = computed<HeaderSelector | undefined>(() => {
     return {
         ...settings,
         footerLinks: [
-            ...(root !== '/' ? [{ label: 'All documentation', href: '/' }] : []),
+            ...(root !== '/' && theme.value.rat.projectCatalog !== false
+                ? [{ label: 'All documentation', href: '/' }]
+                : []),
             ...settings.footerLinks.map(resolveLink),
         ],
         items: (catalog.value.length ? catalog.value : theme.value.rat.projects)
@@ -172,7 +196,9 @@ const selector = computed<HeaderSelector | undefined>(() => {
                 href:
                     project.id === theme.value.rat.project ? withBase('/') : withBase(project.href),
                 current: project.id === theme.value.rat.project,
-                icon: icons[project.id as keyof typeof icons] ?? IconCode,
+                icon:
+                    icons[project.icon ?? theme.value.rat.projectIcons[project.id] ?? 'code'] ??
+                    IconCode,
             })),
     };
 });

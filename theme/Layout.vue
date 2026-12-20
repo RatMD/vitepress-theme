@@ -14,7 +14,10 @@
                 description="A wrong turn in the right place. Let's get you back on the network." />
             <PageHeader v-else-if="hasPageHeader" />
         </template>
-        <template #layout-bottom><SearchHint /></template>
+        <template #layout-bottom>
+            <SearchHint />
+            <CodeCopyFeedback />
+        </template>
         <template #not-found><NotFound /></template>
     </DefaultTheme.Layout>
 </template>
@@ -26,6 +29,7 @@ import { useData } from 'vitepress';
 import { Content } from 'vitepress';
 import DefaultTheme from 'vitepress/theme-without-fonts';
 import { computed, onMounted, watch } from 'vue';
+import CodeCopyFeedback from './components/DocsCodeCopyFeedback.vue';
 import NotFound from './components/DocsNotFound.vue';
 import PageHeader from './components/DocsPageHeader.vue';
 import SearchHint from './components/DocsSearchHint.vue';
@@ -37,10 +41,16 @@ const hasPageHeader = computed(
     () =>
         !page.value.isNotFound &&
         frontmatter.value.pageHeader !== false &&
-        (!frontmatter.value.layout || frontmatter.value.layout === 'doc'),
+        (!frontmatter.value.layout ||
+            frontmatter.value.layout === 'doc' ||
+            (frontmatter.value.layout === 'page' && !!frontmatter.value.pageHeader)),
 );
 const hasDocumentationLayout = computed(
-    () => hasPageHeader.value && frontmatter.value.sidebar !== false && Boolean(site.value.sidebar),
+    () =>
+        hasPageHeader.value &&
+        frontmatter.value.layout !== 'page' &&
+        frontmatter.value.sidebar !== false &&
+        Boolean(site.value.sidebar),
 );
 
 onMounted(() => {

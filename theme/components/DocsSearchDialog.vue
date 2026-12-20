@@ -16,7 +16,9 @@ let closing = false;
 let finished = false;
 let timer: ReturnType<typeof setTimeout> | undefined;
 
-/** Release the native dialog after its exit animation has completed. */
+/**
+ * Release the native dialog after its exit animation has completed.
+ */
 function finish(): void {
     if (finished) {
         return;
@@ -27,7 +29,9 @@ function finish(): void {
     emit('close');
 }
 
-/** Keep native search mounted while the backdrop and panel fade away together. */
+/**
+ * Keep native search mounted while the backdrop and panel fade away together.
+ */
 function close(): void {
     if (closing) {
         return;
@@ -43,7 +47,10 @@ function close(): void {
     timer = setTimeout(finish, 240);
 }
 
-/** Complete dismissal when the backdrop's exit animation ends. */
+/**
+ * Complete dismissal when the backdrop finishes its exit animation.
+ * @param event Animation end event.
+ */
 function onAnimationEnd(event: AnimationEvent): void {
     if (closing && event.animationName === 'rat-search-backdrop-out') {
         finish();

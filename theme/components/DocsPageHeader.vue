@@ -19,6 +19,7 @@ export type DocsPageHeaderSlots = { title?: () => unknown };
 </script>
 
 <script lang="ts" setup>
+import type { RatThemeConfig } from '../config';
 import { Eyebrow } from '@rat.md/fur/eyebrow';
 import {
     PageHeader as UiPageHeader,
@@ -31,42 +32,18 @@ import { computed } from 'vue';
 const props = withDefaults(defineProps<DocsPageHeaderProps>(), { dot: undefined });
 defineSlots<DocsPageHeaderSlots>();
 
-const { frontmatter, page } = useData();
+const { frontmatter, page, theme } = useData<RatThemeConfig>();
 const settings = computed(() => {
     const header = frontmatter.value.pageHeader;
     return typeof header === 'object' && header !== null ? header : {};
 });
 const defaultSection = computed(() => {
+    const sections = theme.value.rat.pageSections;
     const path = page.value.relativePath;
-    if (
-        [
-            'guide/getting-started.md',
-            'guide/installation.md',
-            'guide/configuration.md',
-            'guide/usage.md',
-        ].includes(path)
-    ) {
-        return 'Getting Started';
-    }
-    if (path.startsWith('demo/')) {
-        return 'Live demo';
-    }
-    if (path.startsWith('theming/')) {
-        return 'Theming';
-    }
-    if (path.startsWith('plugins/')) {
-        return 'Plugins';
-    }
-    if (path.startsWith('guide/integrations/')) {
-        return 'Integrations';
-    }
-    if (path.startsWith('releases/') || path === 'changelog.md') {
-        return 'Project updates';
-    }
-    if (['guide/deployment.md', 'guide/docs-theme.md'].includes(path)) {
-        return 'Project guides';
-    }
-    return 'References';
+    const directory = Object.keys(sections)
+        .filter((key) => key.endsWith('/') && path.startsWith(key))
+        .sort((a, b) => b.length - a.length)[0];
+    return sections[path] ?? (directory ? sections[directory] : sections['*']);
 });
 
 const title = computed(() => props.title ?? settings.value.title ?? page.value.title);

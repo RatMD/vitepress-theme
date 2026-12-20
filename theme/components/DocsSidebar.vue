@@ -10,9 +10,10 @@
             @click.stop>
             <ScrollArea
                 ref="area"
+                shadows
                 class="h-full"
                 label="Documentation navigation"
-                viewport-class="pr-4 pb-8"
+                viewport-class="pr-4 py-2"
                 :tabindex="-1">
                 <nav
                     id="VPSidebarNav"

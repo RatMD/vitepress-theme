@@ -10,5 +10,14 @@
         "resolveJsonModule": true,
         "skipLibCheck": true
     },
-    "include": ["eslint.config.ts", "theme/**/*.ts", "theme/**/*.vue", "example/.vitepress/**/*.ts"]
+    "include": [
+        "eslint.config.ts",
+        "theme/**/*.ts",
+        "theme/**/*.vue",
+        ".vitepress/config.ts",
+        ".vitepress/theme/index.ts",
+        "example/.vitepress/**/*.ts",
+        "example/.vitepress/**/*.vue",
+        "example/fur/**/*.ts"
+    ]
 }

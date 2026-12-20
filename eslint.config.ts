@@ -13,7 +13,7 @@ export default defineConfigWithVueTs(
             '.idea/**',
             '.fleet/**',
             '**/dist/**',
-            'example/.vitepress/cache/**',
+            '**/.vitepress/cache/**',
             'theme/config.mjs',
             'build/**',
             'coverage/**',

@@ -11,7 +11,7 @@ export interface DocsNavigationItem extends HeaderItem {
 export interface DocsSocialLink {
     label: string;
     href: string;
-    icon?: 'npm' | 'github' | 'rss';
+    icon?: 'npm' | 'github' | 'rss' | 'storybook';
     image?: string;
     colour?: string;
 }
@@ -27,12 +27,14 @@ export interface DocsFooterOptions {
     note?: string;
 }
 
+export type ProjectIcon = 'code' | 'forms' | 'calendar' | 'writing' | 'book' | 'components';
+
 export interface RatProject {
     id: string;
     label: string;
     href: string;
     description: string;
-    icon?: string;
+    icon?: ProjectIcon;
 }
 
 export interface RatThemeConfig extends DefaultTheme.Config {
@@ -41,6 +43,10 @@ export interface RatThemeConfig extends DefaultTheme.Config {
         packageName: string;
         version: string;
         projects: RatProject[];
+        projectIcons: Record<string, ProjectIcon>;
+        pageSections: Record<string, string>;
+        projectCatalog?: boolean;
+        versionIndex?: boolean;
         navigation: DocsNavigationItem[];
         socials: DocsSocialLink[];
         selector: { label: string; mark: string; footerLinks: HeaderLink[] } | false;
@@ -61,6 +67,8 @@ export interface RatSiteOptions {
     navigation?: DocsNavigationItem[];
     socials?: DocsSocialLink[];
     projects?: RatProject[];
+    projectIcons?: RatThemeConfig['rat']['projectIcons'];
+    pageSections?: RatThemeConfig['rat']['pageSections'];
     selector?: { label: string; mark: string; footerLinks: HeaderLink[] } | false;
     footer?: DocsFooterOptions;
     vitePlugins?: PluginOption[];
@@ -90,6 +98,12 @@ export function createRatConfig(options: RatSiteOptions): UserConfig<RatThemeCon
             resolve: {
                 dedupe: ['vue'],
                 alias: [
+                    {
+                        find: /^\.\/VPHome\.vue$/,
+                        replacement: fileURLToPath(
+                            new URL('./components/DocsHome.vue', import.meta.url),
+                        ),
+                    },
                     {
                         find: /^\.\/VPLocalSearchBox\.vue$/,
                         replacement: fileURLToPath(
@@ -131,6 +145,11 @@ export function createRatConfig(options: RatSiteOptions): UserConfig<RatThemeCon
             server: { host: '127.0.0.1', port: 5173 },
         },
         lastUpdated: false,
+        /**
+         * Build metadata for the current documentation page.
+         * @param context VitePress page data.
+         * @returns Additional head entries.
+         */
         transformHead({ pageData }) {
             if (options.base.endsWith('/~next/')) {
                 return [['meta', { name: 'robots', content: 'noindex' }]];
@@ -159,11 +178,20 @@ export function createRatConfig(options: RatSiteOptions): UserConfig<RatThemeCon
             ['meta', { name: 'theme-color', content: '#202628' }],
         ],
         markdown: {
+            lineNumbers: true,
+            codeCopyButton: { tooltipText: 'Copy code', copiedText: 'Code copied' },
             /**
              * Render page titles in the shared header while retaining Markdown source headings.
              * @param md
              */
             config(md) {
+                md.core.ruler.push('rat-accordion', ({ tokens }) => {
+                    for (const token of tokens) {
+                        if (token.type === 'container_details_open') {
+                            token.attrJoin('class', 'rat-accordion');
+                        }
+                    }
+                });
                 md.core.ruler.push('rat-page-heading', (state) => {
                     const frontmatter = state.env.frontmatter ?? {};
                     if (
@@ -283,6 +311,26 @@ export function createRatConfig(options: RatSiteOptions): UserConfig<RatThemeCon
                     },
                     copyright: '© 2014–2026 rat.md / © 2012–2026 pytesNET',
                     note: 'Written with a love of TypeScript and coffee. Made to be shared.',
+                },
+                projectIcons: options.projectIcons ?? {
+                    select: 'forms',
+                    datetime: 'calendar',
+                    writer: 'writing',
+                },
+                pageSections: options.pageSections ?? {
+                    'guide/getting-started.md': 'Getting Started',
+                    'guide/installation.md': 'Getting Started',
+                    'guide/configuration.md': 'Getting Started',
+                    'guide/usage.md': 'Getting Started',
+                    'demo/': 'Live demo',
+                    'theming/': 'Theming',
+                    'plugins/': 'Plugins',
+                    'guide/integrations/': 'Integrations',
+                    'releases/': 'Project updates',
+                    'changelog.md': 'Project updates',
+                    'guide/deployment.md': 'Project guides',
+                    'guide/docs-theme.md': 'Project guides',
+                    '*': 'References',
                 },
                 projects: options.projects ?? [
                     {

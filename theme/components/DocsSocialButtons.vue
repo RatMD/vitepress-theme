@@ -29,10 +29,20 @@ export type DocsSocialButtonsProps = { links?: DocsSocialLink[] };
 
 <script lang="ts" setup>
 import { Button, ButtonGroup, socialButton } from '@rat.md/fur';
-import { IconBrandGithubFilled, IconBrandNpm, IconRss } from '@tabler/icons-vue';
+import {
+    IconBrandGithubFilled,
+    IconBrandNpm,
+    IconBrandStorybook,
+    IconRss,
+} from '@tabler/icons-vue';
 import { withBase } from 'vitepress';
 
 defineProps<DocsSocialButtonsProps>();
 
-const icons = { npm: IconBrandNpm, github: IconBrandGithubFilled, rss: IconRss };
+const icons = {
+    npm: IconBrandNpm,
+    github: IconBrandGithubFilled,
+    rss: IconRss,
+    storybook: IconBrandStorybook,
+};
 </script>

@@ -73,11 +73,14 @@ the deployment path, such as `/select/` or `/select/~v1/`.
 | `socials`, `footer`     | Supply social links, branding, navigation and credits.            |
 | `projectIcons`          | Map project IDs to icons in the picker.                           |
 | `pageSections`          | Set page header labels by file, directory or wildcard.            |
+| `versions`              | Supply links, a sync or async loader, or `false` to hide the picker. |
 | `exampleThemes`         | List themes available to interactive examples.                    |
 | `vitePlugins`           | Add project-specific Vite plugins.                                |
 
-For sites hosted under a project path, the header reads `/projects.json` and the project's
-`versions.json`. Standalone sites can supply their own `projects` list.
+Set `version` alone for a static badge. Set `versions: false` to hide it. The version picker accepts 
+a list or a browser function returning the same list. Your project chooses the data source. See the 
+[rat.md loader](example/.vitepress/versions.ts) for a working example. The separate project picker 
+can read `/projects.json` on sites hosted under a project path.
 
 See the [configuration guide](example/vitepress/configuration.md) for icon names, page matching
 rules and shared example settings.

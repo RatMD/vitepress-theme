@@ -5,7 +5,10 @@
                 :src="withBase('/rat.svg')"
                 :href="withBase('/')"
                 :label="site.title + ' home'" />
-            <SiteHeaderSelector v-if="selector" v-bind="selector" />
+            <div v-if="selector" class="min-w-0">
+                <SiteHeaderSelector v-bind="selector" class="z-5 max-w-full" />
+                <DocsVersions v-if="theme.rat.versions !== false" />
+            </div>
             <SiteHeaderNavigation><NavigationMenu :items="navigation" /></SiteHeaderNavigation>
             <SiteHeaderActions>
                 <div
@@ -16,16 +19,6 @@
                     <Divider orientation="vertical" />
                 </div>
                 <ColorToggle v-model="isDark" />
-                <select
-                    v-if="versions.length"
-                    class="rat-versions max-w-36 cursor-pointer bg-(--vp-c-bg) font-[family-name:inherit] text-[13px] text-(--vp-c-text-1)"
-                    aria-label="Documentation version"
-                    :value="base"
-                    @change="switchVersion">
-                    <option v-for="v in versions" :key="v.path" :value="v.path">
-                        {{ v.label }}
-                    </option>
-                </select>
                 <VPNavBarSearch />
                 <SiteHeaderToggle v-if="navigation.length" />
             </SiteHeaderActions>
@@ -65,14 +58,14 @@ import { useData, useRoute, withBase } from 'vitepress';
 import VPNavBarSearch from 'vitepress/dist/client/theme-default/components/VPNavBarSearch.vue';
 import { computed, onMounted, ref } from 'vue';
 import DocsSocialButtons from './DocsSocialButtons.vue';
+import DocsVersions from './DocsVersions.vue';
 
 const { theme, site, isDark, frontmatter } = useData<RatThemeConfig>();
 const route = useRoute();
 const base = site.value.base;
 const root = base.replace(/~(?:next|v[0-9]+)\/$/, '');
-const versions = ref<{ label: string; path: string }[]>([]);
 const catalog = ref<RatThemeConfig['rat']['projects']>([]);
-onMounted(async () => {
+onMounted(() => {
     if (root === '/') {
         return;
     }
@@ -96,39 +89,7 @@ onMounted(async () => {
             })
             .catch(() => {});
     }
-    if (theme.value.rat.versionIndex === false) {
-        return;
-    }
-    try {
-        const data = await (await fetch(root + 'versions.json')).json();
-        versions.value = [
-            ...(data.latest ? [{ label: data.latest + ' · Latest', path: root }] : []),
-            ...data.versions.map((v: { version: string; path: string }) => ({
-                label: v.version,
-                path: v.path,
-            })),
-            ...(data.next ? [{ label: 'Next', path: data.next }] : []),
-        ];
-    } catch {
-        /* Standalone builds have no version index. */
-    }
 });
-/**
- * Open the matching page in another documentation version if it exists.
- * @param event Version selector change.
- * @returns A promise that resolves after requesting navigation.
- */
-async function switchVersion(event: Event) {
-    const target = (event.target as HTMLSelectElement).value;
-    if (!target.startsWith(root)) {
-        return;
-    }
-    const url = target + location.pathname.slice(base.length);
-    const exists = await fetch(url, { method: 'HEAD' })
-        .then((r) => r.ok)
-        .catch(() => false);
-    location.assign(exists ? url + location.search + location.hash : target);
-}
 const icons = {
     book: IconBook,
     calendar: IconCalendarEvent,

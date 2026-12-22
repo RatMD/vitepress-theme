@@ -37,6 +37,25 @@ export interface RatProject {
     icon?: ProjectIcon;
 }
 
+export interface DocsVersion {
+    label: string;
+    href: string;
+    version?: string;
+    current?: boolean;
+    preservePath?: boolean;
+}
+
+export interface DocsVersionContext {
+    base: string;
+    project: string;
+    version: string;
+}
+
+export type DocsVersions =
+    | false
+    | readonly DocsVersion[]
+    | ((context: DocsVersionContext) => readonly DocsVersion[] | Promise<readonly DocsVersion[]>);
+
 export interface RatThemeConfig extends DefaultTheme.Config {
     rat: {
         project: string;
@@ -46,7 +65,7 @@ export interface RatThemeConfig extends DefaultTheme.Config {
         projectIcons: Record<string, ProjectIcon>;
         pageSections: Record<string, string>;
         projectCatalog?: boolean;
-        versionIndex?: boolean;
+        versions?: DocsVersions;
         navigation: DocsNavigationItem[];
         socials: DocsSocialLink[];
         selector: { label: string; mark: string; footerLinks: HeaderLink[] } | false;
@@ -67,6 +86,7 @@ export interface RatSiteOptions {
     navigation?: DocsNavigationItem[];
     socials?: DocsSocialLink[];
     projects?: RatProject[];
+    versions?: DocsVersions;
     projectIcons?: RatThemeConfig['rat']['projectIcons'];
     pageSections?: RatThemeConfig['rat']['pageSections'];
     selector?: { label: string; mark: string; footerLinks: HeaderLink[] } | false;
@@ -245,6 +265,7 @@ export function createRatConfig(options: RatSiteOptions): UserConfig<RatThemeCon
                 project: options.project,
                 packageName: options.packageName,
                 version: options.version,
+                versions: options.versions,
                 exampleThemes: options.exampleThemes ?? [],
                 navigation: options.navigation ?? [],
                 socials: options.socials ?? [

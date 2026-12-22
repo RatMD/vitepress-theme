@@ -1,6 +1,6 @@
 {
     "name": "@rat.md/vitepress-theme",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "Shared VitePress theme for rat.md documentation, built with @rat.md/fur.",
     "homepage": "https://docs.rat.md/vitepress-theme/",
     "type": "module",

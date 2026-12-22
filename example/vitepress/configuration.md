@@ -88,6 +88,7 @@ Sidebar entries use `text` and `link`. Header entries use `id` and `label`. Give
 | `sidebar` | Required VitePress sidebar. Its order also determines previous and next links. |
 | `navigation` | Links and dropdown menus for desktop and mobile. |
 | `selector`, `projects` | Project picker settings and project entries. Set `selector: false` for a standalone site. |
+| `versions` | Supply release links or a function that returns them. Set `false` to hide the picker. |
 | `projectIcons` | Map project IDs to icons in the project picker. |
 | `pageSections` | Choose the label above each page title by source path. |
 | `socials` | Header links with an npm, GitHub, Storybook or RSS icon. An empty array hides them. |
@@ -109,6 +110,63 @@ projectIcons: {
 Choose `book`, `calendar`, `code`, `components`, `forms` or `writing`. Keys match the project ID, including projects loaded from `/projects.json`. For a local entry in `projects`, you can also set `icon` directly. This takes precedence over the map.
 
 Omit the map to keep the Select, Datetime and Writer icons. A custom map replaces those defaults. Unmatched projects use `code`.
+
+## Documentation versions
+
+Keep the project selector enabled in `createRatConfig()`. Setting `selector: false` hides the project name and the version beneath it.
+
+### Version badge
+
+Set `version` and omit `versions` to show a plain badge without a dropdown, caret or keyboard stop.
+
+```ts
+version: '2.4.1',
+```
+
+This displays **v2.4.1**. Use `version: pkg.version` to follow the installed package metadata. The badge shows the configured build version and makes no release request. Set `versions: false` to hide both the badge and the picker.
+
+### Manual links
+
+List releases in display order. Static lists are available during server rendering and require no data request.
+
+```ts
+versions: [
+    { label: 'Stable', version: '2.4.1', href: '/guide/' },
+    { label: 'Preview', href: '/preview/' },
+    { label: 'v1.x', version: '1.9.3', href: '/archive/v1/', preservePath: true },
+],
+```
+
+| Field | Purpose |
+| --- | --- |
+| `label` | Required menu text. |
+| `href` | Required root-relative path or absolute HTTP(S) URL. Include the deployment prefix. |
+| `version` | Optional release text. The button uses the configured package version if omitted. |
+| `current` | Set `true` to select an entry explicitly. Otherwise the picker matches `href` against the site base. |
+| `preservePath` | Set `true` for a release root to keep the page, query and fragment. The picker checks the page with a HEAD request and falls back to the root. Direct links are the default. |
+
+### Load links in the browser
+
+A synchronous or asynchronous function receives `base`, `project` and `version` when the picker mounts. Return the same array of links from any source. This example reads a plain text file with one release number per line.
+
+```ts
+versions: async ({ project, base }) => {
+    const response = await fetch('/releases/' + project + '.txt');
+    if (!response.ok) return [];
+
+    return (await response.text()).split(/\r?\n/).map(line => line.trim()).filter(Boolean)
+        .map(version => {
+            const href = '/' + project + '/' + encodeURIComponent(version) + '/';
+            return { label: 'Release ' + version, version, href, current: href === base };
+        });
+},
+```
+
+VitePress serialises the function for the browser. Keep it self-contained and use its arguments, local variables and browser APIs. Imports, variables from the surrounding config and Node.js APIs are unavailable inside the callback. Keep secrets out of client code. For build-time data, resolve the list in the config and pass the resulting array.
+
+While loading, or if the function fails or returns an empty list, the static badge shows the configured version. Cross-origin requests need permission from the destination server.
+
+Our rat.md site supplies its own loader for `latest`, `next` and published major releases. It reads the publication index from `docs.rat.md` on GitHub Pages and opens the selected version there.
 
 ## Page header labels
 
@@ -164,6 +222,6 @@ For a site at `https://docs.example.org/example/`, set `base: '/example/'`. Keep
 
 - Set `DOCS_CANONICAL` to the complete public base URL, including the trailing slash, to generate canonical links.
 - A base ending in `/~next/` adds a `noindex` robots directive to preview pages.
-- For a project hosted under `/example/`, the header looks for `/projects.json` and `/example/versions.json`. These indexes are optional. A root deployment at `/` skips both requests.
+- On a project path, the header can read the optional `/projects.json` catalogue. Your `versions` function controls any release requests.
 
 After building, verify the [native VitePress components](/components) and compare the [Fur examples](/fur/) with your own pages.

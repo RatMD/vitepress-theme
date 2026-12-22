@@ -1,6 +1,13 @@
 @rat.md/vitepress-theme / Changelog
 ===================================
 
+## Version 0.2.1 (Beta)
+- Add: Configure the version picker with manual links or a synchronous or asynchronous loader.
+- Add: Load published rat.md releases in the example site and link GitHub Pages to docs.rat.md.
+- Add: Show a static version badge when no release links are available.
+- Update: Style the version picker with a filled caret, a persistent tag to the left and more space above the dropdown.
+- Fix: Keep the project name above the open menu.
+
 ## Version 0.2.0 (Beta)
 - Add: Configure project icons by ID and page header labels by source path.
 - Add: Support optional page headers on the page layout.

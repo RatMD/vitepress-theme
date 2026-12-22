@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import metadata from '../../package.json' with { type: 'json' };
 import { createRatConfig } from '../../theme/config.ts';
 import { groups } from './catalog.ts';
+import { loadVersions } from './versions.ts';
 
 const deployment = process.env.DOCS_SITE_URL ? new URL(process.env.DOCS_SITE_URL) : undefined;
 const canonical = new URL(process.env.DOCS_CANONICAL || 'https://docs.rat.md/vitepress-theme/');
@@ -105,6 +106,7 @@ const config = createRatConfig({
     ],
     packageName: metadata.name,
     version: metadata.version,
+    versions: loadVersions,
     description: 'Vue components and a VitePress theme for rat.md projects.',
     base:
         process.env.DOCS_BASE ||
@@ -242,7 +244,6 @@ config.markdown = {
 const rat = config.themeConfig?.rat;
 if (rat) {
     rat.projectCatalog = false;
-    rat.versionIndex = Boolean(process.env.DOCS_BASE && deployment?.hostname !== 'ratmd.github.io');
 }
 if (rat?.footer) {
     rat.footer.socials = rat.socials;
